@@ -33,7 +33,7 @@ export const getItemByCodename = <ItemType extends IContentItem>(config: ClientC
   return getDeliveryClient(config)
     .item<ItemType>(codename)
     .queryConfig({
-      usePreviewMode: usePreview,
+      usePreviewMode: true,
     })
     .depthParameter(defaultDepth)
     .toPromise()
@@ -63,8 +63,8 @@ export const getHomepage = (config: ClientConfig, usePreview: boolean) =>
     .type(contentTypes.website_root.codename)
     .collection(siteCodename)
     .queryConfig({
-      usePreviewMode: usePreview,
-      waitForLoadingNewContent: usePreview
+      usePreviewMode: true,
+      waitForLoadingNewContent: true
     })
     .depthParameter(defaultDepth)
     .toPromise()
@@ -83,7 +83,7 @@ export const getProductsForListing = async (config: ClientConfig, usePreview: bo
       contentTypes.product.elements.price.codename,
     ])
     .queryConfig({
-      usePreviewMode: usePreview,
+      usePreviewMode: true,
     })
     .includeTotalCountParameter()
     .limitParameter(pageSize)
@@ -115,9 +115,8 @@ export const getProductDetail = (config: ClientConfig, slug: string, usePreview:
     .items<Product>()
     .equalsFilter(`elements.${contentTypes.product.elements.slug.codename}`, slug)
     .queryConfig({
-      usePreviewMode: usePreview,
-      waitForLoadingNewContent: usePreview
-
+      usePreviewMode: true,
+      waitForLoadingNewContent: true
     })
     .toAllPromise()
     .then(res => res.data.items[0]);
@@ -136,8 +135,8 @@ export const getSolutionDetail = (config: ClientConfig, slug: string, usePreview
     .items<Solution>()
     .equalsFilter(`elements.${contentTypes.solution.elements.slug.codename}`, slug)
     .queryConfig({
-      usePreviewMode: usePreview,
-      waitForLoadingNewContent: usePreview
+      usePreviewMode: true,
+      waitForLoadingNewContent: true
     })
     .toAllPromise()
     .then(res => res.data.items[0]);
@@ -148,8 +147,8 @@ export const getSiteMenu = async (config: ClientConfig, usePreview: boolean) => 
     .type(contentTypes.website_root.codename)
     .collection(siteCodename)
     .queryConfig({
-      usePreviewMode: usePreview,
-      waitForLoadingNewContent: usePreview
+      usePreviewMode: true,
+      waitForLoadingNewContent: true
     })
     .depthParameter(defaultDepth)
     .toAllPromise()
@@ -164,8 +163,8 @@ export const getArticlesForListing = (config: ClientConfig, usePreview: boolean,
     .collections([siteCodename, "default"])
     .orderByDescending(`elements.${contentTypes.article.elements.publishing_date.codename}`)
     .queryConfig({
-      usePreviewMode: usePreview,
-      waitForLoadingNewContent: usePreview
+      usePreviewMode: true,
+      waitForLoadingNewContent: true
     })
     .limitParameter(pageSize)
 
@@ -189,7 +188,7 @@ export const getAllArticles = (config: ClientConfig, usePreview: boolean) =>
     .type(contentTypes.article.codename)
     .collections([siteCodename, "default"])
     .queryConfig({
-      usePreviewMode: usePreview
+      usePreviewMode: true
     })
     .toPromise()
     .then(res => res.data);
@@ -200,8 +199,8 @@ export const getArticleBySlug = (config: ClientConfig, slug: string, usePreview:
     .equalsFilter(`elements.${contentTypes.article.elements.slug.codename}`, slug)
     .depthParameter(defaultDepth)
     .queryConfig({
-      usePreviewMode: usePreview,
-      waitForLoadingNewContent: usePreview
+      usePreviewMode: true,
+      waitForLoadingNewContent: true
     })
     .toAllPromise()
     .then(res => res.data.items[0]);
@@ -219,8 +218,8 @@ const getItemsCountByTypeQuery = (config: ClientConfig, usePreview: boolean, con
   const query = getCurrentCollectionTotalCountQuery(config)
     .collection(siteCodename)
     .queryConfig({
-      usePreviewMode: usePreview,
-      waitForLoadingNewContent: usePreview
+      usePreviewMode: true,
+      waitForLoadingNewContent: true
     })
 
   if (contentTypeCodename) {
@@ -231,7 +230,7 @@ const getItemsCountByTypeQuery = (config: ClientConfig, usePreview: boolean, con
 
 
 export const getItemsTotalCount = (config: ClientConfig, usePreview: boolean, contentTypeCodename?: string) => {
-  const query = getItemsCountByTypeQuery(config, usePreview, contentTypeCodename);
+  const query = getItemsCountByTypeQuery(config, true, contentTypeCodename);
 
   return query
     .toPromise()
@@ -239,7 +238,7 @@ export const getItemsTotalCount = (config: ClientConfig, usePreview: boolean, co
 }
 
 export const getArticlesCountByCategory = (config: ClientConfig, usePreview: boolean, articleType: ArticleTypeWithAll) => {
-  const query = getItemsCountByTypeQuery(config, usePreview, contentTypes.article.codename);
+  const query = getItemsCountByTypeQuery(config, true, contentTypes.article.codename);
 
   if (articleType !== 'all') {
     query.containsFilter(`elements.${contentTypes.article.elements.type.codename}`, [articleType])
@@ -254,8 +253,8 @@ export const getProductTaxonomy = async (config: ClientConfig, usePreview: boole
   getDeliveryClient(config)
     .taxonomy("product_category")
     .queryConfig({
-      usePreviewMode: usePreview,
-      waitForLoadingNewContent: usePreview
+      usePreviewMode: true,
+      waitForLoadingNewContent: true
     })
     .toPromise()
     .then(res => res.data.taxonomy.terms);
@@ -266,8 +265,8 @@ export const getDefaultMetadata = async (config: ClientConfig, usePreview: boole
     .type(contentTypes.website_root.codename)
     .collection(siteCodename)
     .queryConfig({
-      usePreviewMode: usePreview,
-      waitForLoadingNewContent: usePreview
+      usePreviewMode: true,
+      waitForLoadingNewContent: true
     })
     .elementsParameter(Object.values(contentTypeSnippets.metadata.elements).map(element => element.codename))
     .depthParameter(defaultDepth)
@@ -287,8 +286,8 @@ export const getItemBySlug = async <T extends IContentItem>(config: ClientConfig
     .type(type)
     .collections([siteCodename, "default"])
     .queryConfig({
-      usePreviewMode: usePreview,
-      waitForLoadingNewContent: usePreview
+      usePreviewMode: true,
+      waitForLoadingNewContent: true
     })
     .depthParameter(defaultDepth)
     .toAllPromise()
@@ -325,8 +324,8 @@ export const getItemsByCodenames = (config: ClientConfig, codenames: string[], u
     .inFilter("system.codename", codenames)
     .collections([siteCodename, "default"])
     .queryConfig({
-      usePreviewMode: usePreview,
-      waitForLoadingNewContent: usePreview
+      usePreviewMode: true,
+      waitForLoadingNewContent: true
     })
     .depthParameter(defaultDepth)
     .toAllPromise();
